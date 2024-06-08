@@ -9,6 +9,11 @@ import (
 var board1 [9][9]int
 var board2 [9][9]int
 
+// Version 2
+// in this version we solve the sudoku and then we solve it in reverse.
+// If the two solutions are the same then we had a valid sudoku
+//
+//	else we print the error message
 func main() {
 	// Read and validate input
 	if len(os.Args[1:]) != 9 { // if total number of arguments provided is not 9

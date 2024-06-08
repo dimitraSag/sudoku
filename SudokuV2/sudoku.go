@@ -50,16 +50,17 @@ func main() {
 
 	// Proceed to solve the sudoku board with functions from sudokufunctions.go
 
-	// if the sudoku is solvable then print it.
+	// if the sudoku is solvable then compare it with the solution
+	// from the reversed perspective
 	if solveSudoku() {
-		// printBoard(board1)
-		// fmt.Println()
+		//solve it in reverse.
 		solveSudokuRev()
+		//if both solutions are the same
 		if board1 == board2 {
 			printBoard(board1)
+			// No single solution exists or not solvable
 		} else {
-			fmt.Println("Error") // No single solution exists
-			// Valid input in arguments but not solvable.
+			fmt.Println("Error")
 		}
 	}
 }

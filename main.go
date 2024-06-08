@@ -9,5 +9,11 @@ import (
 
 func main() {
 	args := os.Args[1:]
-	fmt.Println(functions.CheckArgs(args))
+	safe, sudoku := functions.CheckArgs(args)
+	if safe {
+		fmt.Println("safe")
+		functions.PrintGrid(sudoku)
+	} else {
+		fmt.Println("not safe")
+	}
 }

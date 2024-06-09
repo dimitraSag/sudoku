@@ -6,8 +6,10 @@ import (
 )
 
 // Sudoku board representation with 2D integer slice
-var board1 [9][9]int
-var board2 [9][9]int
+var (
+	board1 [9][9]int
+	board2 [9][9]int
+)
 
 // Version 2
 // in this version we solve the sudoku and then we solve it in reverse.
@@ -53,14 +55,16 @@ func main() {
 	// if the sudoku is solvable then compare it with the solution
 	// from the reversed perspective
 	if solveSudoku() {
-		//solve it in reverse.
+		// solve it in reverse.
 		solveSudokuRev()
-		//if both solutions are the same
+		// if both solutions are the same
 		if board1 == board2 {
 			printBoard(board1)
 			// No single solution exists or not solvable
 		} else {
 			fmt.Println("Error")
 		}
+	} else {
+		fmt.Println("Error") // No solution exists
 	}
 }
